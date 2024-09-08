@@ -4,6 +4,30 @@ A simple Node E-Commerce application for testing RESTful web services.
 
 # API Documentation
 
+## Health Check API
+This API will perform Health check of the App and confirm the status if it is UP and Running
+
+```bash
+http://localhost:3004/health
+```
+
+### Expected Response 
+ 
+**Status Code : 200**
+
+**Body** 
+
+```JSON
+{
+    "status": "UP and Running",
+    "uptime": "103.842424208 seconds",
+    "timestamp": "2024-09-08T08:53:31.956Z"
+}
+```
+### Validations
+1. If the App is not running, it will return status code 400 with `status: 'DOWN and OUT!'` alongwith the error message.
+
+
 ## POST Orders
 
 This API will allow adding new orders.
