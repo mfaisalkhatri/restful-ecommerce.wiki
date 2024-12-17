@@ -533,3 +533,42 @@ curl --location 'http://localhost:3004/auth' \
  "message": "Authentication Failed! Invalid username or password!"
 }
 ```
+
+## Image Upload
+This POST API will upload an image file that has extension jpeg or jpg or png.
+
+```bash
+curl -X 'POST' \
+  'http://localhost:3004/imageUpload' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzM0NDYzNzM3LCJleHAiOjE3MzQ0NjczMzd9.uApXkb3T60gePYf3h5rAxQSPXLgOJkKNyllQxPHrUHc' \
+  -H 'Content-Type: multipart/form-data' \
+  -F 'image=@sample_image.png;type=image/png'
+```
+
+### Expected Response Body
+{
+"image": `<image file path>`
+}
+
+### Expected Response 
+ 
+**Status Code : 200**
+
+**Body** 
+
+```JSON
+{
+  "message": "File uploaded successfully!",
+  "file": {
+    "originalName": "sample_image.png",
+    "path": "uploads/1734463767469-746821553.png",
+    "size": 7249
+  }
+}
+```
+### Validations
+1. File other than png, jpg or jpeg will not be imported and 400 Bad request Status Code will be returned with message `Only images (jpeg, jpg, png) are allowed!` 
+2. File size should be 5MB or less. If a file size of more than 5 MB is imported, Status Code 400 Bad request will be returned with message `File size exceeds 5 MB!` 
+3. If the Authorization token is invalid than Status Code 403 will be returned with message `Failed to authenticate token!`
+
