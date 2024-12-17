@@ -2,9 +2,17 @@
 
 A simple Node E-Commerce application for testing RESTful web services.
 
+# Starting the Application
+
+Using terminal run the command, `npm start`
+
+# Swagger 
+
+After the application is started successfully, Swagger documentation can be viewed at `http://localhost:3004/api-docs/`
+
 # API Documentation
 
-## Health Check API
+## GET Health Check API
 This API will perform Health check of the App and confirm the status if it is UP and Running
 
 ```bash
@@ -534,7 +542,7 @@ curl --location 'http://localhost:3004/auth' \
 }
 ```
 
-## Image Upload
+## POST Image Upload
 This POST API will upload an image file that has extension jpeg or jpg or png.
 
 ```bash
