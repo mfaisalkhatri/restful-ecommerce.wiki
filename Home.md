@@ -4,7 +4,17 @@ A simple Node E-Commerce application for testing RESTful web services.
 
 # Starting the Application
 
-Using terminal run the command, `npm start`
+# Installation Steps
+1. Clone the repo
+1. Navigate into the restful-ecommerce root folder
+1. Create a `.env` file and copy the following contents in it:
+  ```
+  AUTH_USERNAME=admin
+  AUTH_PASSWORD=secretPass123
+  ```
+1. Run `npm install`
+1. Run `npm start`
+
 
 # Swagger 
 
@@ -13,7 +23,7 @@ After the application is started successfully, Swagger documentation can be view
 # API Documentation
 
 ## GET Health Check API
-This API will perform Health check of the App and confirm the status if it is UP and Running
+This API will perform a Health check of the App and confirm the status if it is UP and Running
 
 ```bash
 http://localhost:3004/health
@@ -21,7 +31,7 @@ http://localhost:3004/health
 
 ### Expected Response 
  
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 
@@ -97,7 +107,7 @@ curl -X POST http://localhost:3004/addOrder \
 
 ### Expected Response 
  
-**Status Code : 201**
+**Status Code: 201**
 
 **Body** 
 
@@ -150,9 +160,9 @@ curl -X POST http://localhost:3004/addOrder \
 ```
 
 ### Validations
-1. Request Payload should be an array of Objects else status code 400 Bad request will be shown
-2. Request Payload should contain the following fields mandatorily: user_id, product_id, product_name, product_amount, qty, tax_amt, and total_amt else 400 Bad request will be shown
-3. "Id" field should be auto incremented when an order is added
+1. Request Payload should be an array of Objects; else status code 400 Bad Request will be shown
+2. Request Payload should contain the following fields mandatorily: user_id, product_id, product_name, product_amount, qty, tax_amt, and total_amt; else, 400 Bad Request will be shown
+3. "Id" field should be auto-incremented when an order is added
 4. Currently, no check is added for duplicate orders
 
 
@@ -168,7 +178,7 @@ curl -X GET http://localhost:3004/getAllOrders
 
 This API will fetch all the available orders.
  
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 ```JSON
@@ -221,8 +231,8 @@ This API will fetch all the available orders.
 ### Validations
 
 1. Response should be a JSON object
-1. Two fields should be fetched in the response,  `1. message` and `2. An array of Order Objects`
-1. Order object should contain the following fields with values 
+1. Two fields should be fetched in the response: 1. message, and 2. An array of Order Objects`
+1. The order object should contain the following fields with values 
 ```JSON
      {
             "id": 1,
@@ -250,17 +260,17 @@ This API will fetch all the available orders.
 
 This API will fetch the orders as per the Query param - id, user_id or product_id 
 
-### Fetch Orders by Order Id
+### Fetch Orders by Order ID
 ```bash
 curl -X GET "http://localhost:3004/getOrder?id=1
 
 ```
-### Fetch Orders by User Id
+### Fetch Orders by User ID
 ```bash
 curl -X GET "http://localhost:3004/getOrder?user_id=1
 
 ```
-### Fetch Orders by Product Id
+### Fetch Orders by Product ID
 ```bash
 curl -X GET "http://localhost:3004/getOrder?product_id=1
 
@@ -279,9 +289,9 @@ Query Parameters
 
 ### Expected Response
 
-Data filtered according to the query parameter supplied in request should be returned in the response as follows: 
+Data filtered according to the query parameter supplied in the request should be returned in the response as follows: 
 
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 ```JSON
@@ -303,7 +313,7 @@ Data filtered according to the query parameter supplied in request should be ret
 ```
 
 ### Validations
-1. Fetch the records based on `id (order id)`, `product_id`, `user_id` individually or clubbing all the three query parameters with `AND` condition
+1. Fetch the records based on `id (order id)`, `product_id`, `user_id` individually or clubbing all three query parameters with `AND` condition
 1. When no records are available for the query parameter, then status code 404 should be displayed with the following message in the response: 
 **Response Body**
 ```JSON
@@ -315,7 +325,7 @@ Data filtered according to the query parameter supplied in request should be ret
 
 ## PUT - Update Order details
 
-This API will update the order details. It requires Authentication token in the request header that could be taken using the `/auth` API.
+This API will update the order details. It requires an authentication token in the request header that could be taken using the `/auth` API.
 
 ```bash
 curl --location --request PUT 'http://localhost:3004/updateOrder/1' \
@@ -349,7 +359,7 @@ curl --location --request PUT 'http://localhost:3004/updateOrder/1' \
 
 ### Expected Response 
 
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 
@@ -370,21 +380,21 @@ curl --location --request PUT 'http://localhost:3004/updateOrder/1' \
 }
 ```
 ### Validations
-1. Request Payload should contain the following fields mandatorily: `user_id`, `product_id`, `product_name`, `product_amount`, `qty`, `tax_amt`, and `total_amt` else 400 Bad request should be displayed.
-2. If `Order Id` does not exists, then status code 404 should be displayed with the following message :
+1. Request Payload should contain the following fields mandatorily: `user_id`, `product_id`, `product_name`, `product_amount`, `qty`, `tax_amt`, and `total_amt`; else, 400 Bad Request should be displayed.
+2. If `Order Id` does not exist, then status code 404 should be displayed with the following message :
 ```JSON
 {
 "message": "Order not found!" 
 }
 ```
 3. Currently, no check is added for duplicate orders
-4. If Authentication token is not provided, then status code - 403 should be displayed with the following message in response: 
+4. If the Authentication token is not provided, then status code 403 should be displayed with the following message in response: 
 ```JSON
 {
 "message": "Forbidden! Token is missing!",
 }
 ```
-5. If token validation fails, then status code - 404 should be displayed with the following message in response:
+5. If token validation fails, then status code 404 should be displayed with the following message in response:
 ```JSON
 {
   "message": "Failed to authenticate token!",
@@ -394,7 +404,7 @@ curl --location --request PUT 'http://localhost:3004/updateOrder/1' \
 
 ## PATCH - Update Specific Order detail
 
-This API will allow updating specific order detail. It requires Authentication token in the request header that could be taken using the `/auth` API.
+This API will allow updating a specific order detail. It requires an authentication token in the request header that could be obtained using the `/auth` API.
 
 ```bash
 curl --location --request PATCH 'http://localhost:3004/partialUpdateOrder/1' \
@@ -411,13 +421,13 @@ Any specific detail of the order can be updated using this API
 
 ```JSON
 {
- "product_name": "iPhone 15 pro max"
+ "product_name": "iPhone 15 Pro Max"
 }
 ```
 
 ### Expected Response
 
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 
@@ -439,20 +449,20 @@ Any specific detail of the order can be updated using this API
 
 ### Validations
 1. Any valid field of the Order can be updated using this API
-2. If `Order Id` does not exists, then status code 404 should be displayed with following message in the response
+2. If `Order Id` does not exist, then status code 404 should be displayed with the following message in the response
 ```JSON 
 {
     "message": "Order not found!"
 }
 ```
 3. Currently, no check is added for duplicate orders.
-4. If Authentication token is not provided, then status code 403 should be displayed with the following message in response: 
+4. If an authentication token is not provided, then status code 403 should be displayed with the following message in response: 
 ```JSON
 {
 "message": "Forbidden! Token is missing!",
 }
 ```
-5. If token validation fails, then status code - 404 should be displayed with the following message in response:
+5. If token validation fails, then status code 404 should be displayed with the following message in response:
 ```JSON
 {
   "message": "No Order found with the given Order Id!!",
@@ -461,7 +471,7 @@ Any specific detail of the order can be updated using this API
 
 ## DELETE Order
 
-This API will delete the order of the given Order Id. It requires Authentication token in the request header that could be taken using the `/auth` API.
+This API will delete the order of the given Order ID. It requires an authentication token in the request header that could be obtained using the `/auth` API.
 
 ```bash
 curl --location --request DELETE 'http://localhost:3004/deleteOrder/1' \
@@ -469,26 +479,26 @@ curl --location --request DELETE 'http://localhost:3004/deleteOrder/1' \
 ```
 ### Expected Response
 
-**Status Code : 204**
+**Status Code: 204**
 
 **No Response Body will be generated**
 
 
 ### Validations
-1. Any valid Order id can be deleted.
-2. If `Order Id` does not exists, then status code - 404 should be displayed with following message in the response
+1. Any valid Order ID can be deleted.
+2. If `Order Id` does not exist, then status code - 404 should be displayed with the following message in the response
 ```JSON 
 {
     "message": "Order not found!"
 }
 ```
-3. If Authentication token is not provided, then status code - 403 should be displayed with the following message in response: 
+3. If the authentication token is not provided, then status code 403 should be displayed with the following message in response: 
 ```JSON
 {
 "message": "Forbidden! Token is missing!",
 }
 ```
-4. If token validation fails, then status code - 404 should be displayed with the following message in response:
+4. If token validation fails, then status code 404 should be displayed with the following message in response:
 ```JSON
 {
   "message": "No Order found with the given Order Id!!",
@@ -497,7 +507,7 @@ curl --location --request DELETE 'http://localhost:3004/deleteOrder/1' \
 
 ## Create Token
 
-This API will create a fresh token using the following credentials that needs to be supplied in the payload:
+This API will create a fresh token using the following credentials that need to be supplied in the payload:
 
 ```JSON
 {
@@ -515,7 +525,7 @@ curl --location 'http://localhost:3004/auth' \
 
 ### Expected Response
 
-**Status Code : 201**
+**Status Code: 201**
 
 **Body** 
 
@@ -528,13 +538,13 @@ curl --location 'http://localhost:3004/auth' \
 
 ### Validations
 1. `username` and `password` are mandatory fields in the request payload.
-2. If `username` or `password` fields are not supplied, then status code - 400 should be displayed with the following message: 
+2. If `username` or `password` fields are not supplied, then status code 400 should be displayed with the following message: 
 ```JSON
 {
     "message": "Username and Password is required for authentication!"
 }
 ```
-3. If `username` and `password` does not match, authentication will fail with status code - 401 and following message 
+3. If `username` and `password` do not match, authentication will fail with status code 401 and the following message 
 
 ```JSON
 {
@@ -543,7 +553,7 @@ curl --location 'http://localhost:3004/auth' \
 ```
 
 ## POST Image Upload
-This POST API will upload an image file that has extension jpeg or jpg or png.
+This POST API will upload an image file that has an extension of jpeg or jpg or png.
 
 ```bash
 curl -X 'POST' \
@@ -561,7 +571,7 @@ curl -X 'POST' \
 
 ### Expected Response 
  
-**Status Code : 200**
+**Status Code: 200**
 
 **Body** 
 
@@ -576,7 +586,7 @@ curl -X 'POST' \
 }
 ```
 ### Validations
-1. File other than png, jpg or jpeg will not be imported and 400 Bad request Status Code will be returned with message `Only images (jpeg, jpg, png) are allowed!` 
-2. File size should be 5MB or less. If a file size of more than 5 MB is imported, Status Code 400 Bad request will be returned with message `File size exceeds 5 MB!` 
-3. If the Authorization token is invalid than Status Code 403 will be returned with message `Failed to authenticate token!`
+1. A file other than PNG, JPG or JPEG will not be imported, and a 400 Bad Request status Code will be returned with the message `Only images (jpeg, jpg, png) are allowed!` 
+2. File size should be 5MB or less. If a file size of more than 5 MB is imported, Status Code 400 Bad Request will be returned with the message `File size exceeds 5 MB!` 
+3. If the Authorization token is invalid then Status Code 403 will be returned with the message `Failed to authenticate token!`
 
